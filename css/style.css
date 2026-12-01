@@ -2981,3 +2981,246 @@ a.signin-button { display: inline-flex; align-items: center; text-decoration: no
 @media (max-width: 420px) {
   .share-sheet__link { flex-direction: column; }
 }
+
+/* ---------- Holiday decorations ----------
+ * Built by js/holiday.js: snow on the logo, falling snowflakes, a tree hung with the most
+ * played sounds and a pile of presents. Delete this section with the script to take them down.
+ */
+.letter.has-snow { position: relative; }
+.snowcap {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--top) - .095em);
+  left: var(--left);
+  right: var(--right);
+  height: .15em;
+  border-radius: 50% 50% 38% 38% / 85% 85% 30% 30%;
+  background: linear-gradient(#fff 45%, #e3e9ff);
+  box-shadow: 0 .018em 0 #b9c4ee, 0 .05em .06em rgba(0, 0, 0, .35);
+  transform: rotate(var(--lean));
+  pointer-events: none;
+}
+/* A heap in the middle and a drip over the edge, so the snow reads as piled, not painted. */
+.snowcap::before,
+.snowcap::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+}
+.snowcap::before {
+  left: 22%;
+  right: 30%;
+  top: -.045em;
+  height: .09em;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: #fff;
+}
+.snowcap::after {
+  right: 18%;
+  top: 70%;
+  width: .045em;
+  height: .07em;
+  border-radius: 0 0 50% 50% / 0 0 70% 70%;
+  background: #e3e9ff;
+}
+
+.xmas-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.xmas-flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+  box-shadow: 0 0 6px rgba(255, 255, 255, .5);
+  animation: xmas-fall var(--t) linear infinite;
+  animation-delay: var(--w);
+}
+@keyframes xmas-fall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(var(--sway), 50vh); }
+  100% { transform: translate(0, 105vh); }
+}
+
+.xmas-tree {
+  position: absolute;
+  z-index: 1;
+  width: var(--size);
+  height: calc(var(--size) * 4 / 3);
+  font-size: calc(var(--size) / 26);
+}
+.xmas-tree__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45));
+}
+.xmas-tree__lights circle {
+  fill: var(--c);
+  filter: drop-shadow(0 0 3px var(--c));
+  animation: xmas-twinkle 2.2s ease-in-out infinite;
+  animation-delay: var(--w);
+}
+@keyframes xmas-twinkle { 50% { opacity: .35; } }
+.xmas-tree__star {
+  transform-origin: 150px 30px;
+  animation: xmas-star 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 201, 60, .6));
+}
+@keyframes xmas-star { 50% { transform: scale(1.08) rotate(6deg); } }
+
+/* Each ornament is a little key from the board, hanging from a gold cap by a thread. */
+.xmas-ornament {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transform: translate(-50%, -1.3em);
+  transform-origin: 50% 0;
+  animation: xmas-swing 3.4s ease-in-out infinite;
+  animation-delay: var(--w);
+}
+.xmas-ornament::before {
+  content: "";
+  width: 1px;
+  height: .8em;
+  background: rgba(255, 229, 138, .8);
+}
+.xmas-ornament__cap {
+  width: 1.2em;
+  height: .5em;
+  margin-bottom: -.1em;
+  border-radius: .15em .15em .05em .05em;
+  background: linear-gradient(90deg, #bd8406, #ffe58a 45%, #bd8406);
+}
+.xmas-ornament__face {
+  display: block;
+  padding: .3em .6em .35em;
+  border-radius: .55em;
+  background: var(--c);
+  box-shadow: inset 0 .14em 0 rgba(255, 255, 255, .45), 0 .28em 0 var(--d), 0 .5em .7em rgba(0, 0, 0, .45);
+  font-family: var(--display);
+  font-size: 1em;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease);
+}
+.xmas-ornament:hover .xmas-ornament__face { transform: translateY(-1px) scale(1.06); }
+.xmas-ornament:active .xmas-ornament__face,
+.xmas-ornament.is-playing .xmas-ornament__face {
+  transform: translateY(.2em);
+  box-shadow: inset 0 .14em 0 rgba(255, 255, 255, .45), 0 .08em 0 var(--d), 0 .2em .4em rgba(0, 0, 0, .45);
+}
+.xmas-ornament.is-playing .xmas-ornament__face { outline: .12em solid #fff; outline-offset: .12em; }
+.xmas-ornament:focus-visible { outline: none; }
+.xmas-ornament:focus-visible .xmas-ornament__face { outline: 2px solid #cbb5ff; outline-offset: 3px; }
+@keyframes xmas-swing {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 4deg; }
+}
+
+.xmas-gifts {
+  position: absolute;
+  z-index: 1;
+  width: var(--size);
+  height: calc(var(--size) * 24 / 30);
+  font-size: calc(var(--size) / 30);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45));
+}
+.xmas-gift {
+  position: absolute;
+  left: var(--left);
+  bottom: var(--bottom);
+  width: var(--width);
+  height: var(--height);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 .5em .9em;
+  border: 0;
+  border-radius: .45em;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5em), var(--r) calc(50% - .5em), var(--r) calc(50% + .5em), transparent calc(50% + .5em)),
+    linear-gradient(transparent 1.7em, rgba(0, 0, 0, .14) 1.7em, rgba(0, 0, 0, .14) 2em, transparent 2em),
+    var(--c);
+  box-shadow: inset 0 .2em 0 rgba(255, 255, 255, .35), inset 0 -.45em 0 var(--d);
+  font: inherit;
+  cursor: pointer;
+  transform: rotate(var(--tilt));
+  transition: transform .15s var(--ease);
+}
+.xmas-gift:hover { transform: rotate(var(--tilt)) translateY(-.2em); }
+.xmas-gift:active,
+.xmas-gift.is-playing { transform: rotate(var(--tilt)) scale(.96, .92); transform-origin: 50% 100%; }
+.xmas-gift:focus-visible { outline: 2px solid #cbb5ff; outline-offset: 3px; }
+/* The bow: two loops and a knot on top of the ribbon. */
+.xmas-gift__bow {
+  position: absolute;
+  left: 50%;
+  top: -.55em;
+  width: 1em;
+  height: .9em;
+  border-radius: .3em;
+  background: var(--r);
+  box-shadow: 0 .1em 0 rgba(0, 0, 0, .2);
+  transform: translateX(-50%);
+}
+.xmas-gift__bow::before,
+.xmas-gift__bow::after {
+  content: "";
+  position: absolute;
+  bottom: .2em;
+  width: 1.7em;
+  height: 1.2em;
+  border: .38em solid var(--r);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.xmas-gift__bow::before { right: .55em; transform: rotate(-22deg); }
+.xmas-gift__bow::after { left: .55em; transform: rotate(22deg); }
+.xmas-gift__tag {
+  position: relative;
+  max-width: 100%;
+  padding: .25em .55em .3em;
+  border-radius: .3em;
+  background: #fffaf0;
+  box-shadow: 0 .12em 0 rgba(0, 0, 0, .25);
+  font-family: var(--display);
+  font-size: 1.05em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  transform: rotate(calc(var(--tilt) * -2));
+}
+.xmas-gift__new {
+  display: block;
+  margin: 0 auto .15em;
+  width: fit-content;
+  padding: .05em .4em;
+  border-radius: .3em;
+  color: #fff;
+  background: #6442c9;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: .62em;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake { display: none; }
+  .xmas-ornament,
+  .xmas-tree__lights circle,
+  .xmas-tree__star { animation: none; }
+}
