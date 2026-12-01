@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Copied from version.yml by the "Sync version" workflow. Edit version.yml, not this. -->
-  <meta name="soundboard-version" content="1.2.13">
+  <meta name="soundboard-version" content="1.2.14">
   <!-- Live updates. Loads first so it can track and shut down everything the app starts. -->
   <script src="js/live-update.js" data-live-update></script>
   <title>Simple Soundboard · retrac.space</title>
@@ -102,6 +102,10 @@
 
   <section class="hero" data-home-view>
     <div class="hero__notes" id="heroNotes" aria-hidden="true"></div>
+    <!-- Holiday decorations, built by js/holiday.js. Remove these three and the script to take them down. -->
+    <div class="xmas-snow" id="xmasSnow" aria-hidden="true"></div>
+    <div class="xmas-tree" id="xmasTree" role="group" aria-label="Holiday tree of the most played sounds" hidden></div>
+    <div class="xmas-gifts" id="xmasGifts" role="group" aria-label="Presents with more sounds" hidden></div>
     <div class="hero__brand">
       <h1 class="title">
         <span class="sr-only">Simple Soundboard</span>
@@ -441,6 +445,7 @@
   <script src="js/tune-editor.js"></script>
   <script src="js/app.js"></script>
   <script src="js/leaderboard.js"></script>
+  <script src="js/holiday.js"></script>
   <script src="js/account-welcome.js"></script>
   <script src="js/sound-request.js"></script>
   <script src="js/human-check.js"></script>
