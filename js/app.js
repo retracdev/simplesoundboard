@@ -933,6 +933,9 @@
         row.appendChild(target);
         creditTargets.push({ userId, target });
       });
+      if (label === 'Requested By' && sound.requestedByOthers === true) {
+        row.appendChild(document.createTextNode(' and many other people'));
+      }
       infoBodyEl.appendChild(row);
     });
     if (sound.dateAdded) {

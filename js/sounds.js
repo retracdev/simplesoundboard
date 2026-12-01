@@ -10,6 +10,7 @@
  *   src       the file, relative to index.html
  *   info      optional: a few words about the sound, shown under "Sound Effect Information"
  *   requestedBy optional: retrac.space user ID or array of IDs, looked up when sound information opens
+ *   requestedByOthers optional: true adds "and many other people" after the requestedBy names
  *   voicedBy  optional: voice credit, using the same user ID format as requestedBy
  *   recordedBy optional: recording credit, using the same user ID format as requestedBy
  *   dateAdded optional: permanent date shown in sound information, independent of the NEW label
@@ -148,6 +149,13 @@
       dateAdded: 'November 17, 2026' },
     { id: 'keys-keys-keys', name: 'Keys Keys Keys', category: 'internet', tags: 'keys keys keys o algo meme song',
       src: 'sounds/keys-keys-keys.mp3', requestedBy: 'jtBwMqHRJ7XFWHZ3lvciCAyaPWtQj2dH',
+      isNew: true, dateAdded: 'November 30, 2026' },
+    { id: 'oh-sam', name: 'OH SAM!', category: 'internet', tags: 'oh sam yell shout reaction meme',
+      src: 'sounds/oh-sam.mp3',
+      requestedBy: ['93fH6HGyFnR6ONjpZLgfO3SFQrtUDu3O', 'IwmkokO7HrksdF9RpEihBlT4Iw4v6bwn',
+        'X4N4GjaMo3YDRdxGRIZzECzurPZFmGOU', 'WHwsJZpf4joElKVtsaAOEfTQ2zHHQFJD'],
+      requestedByOthers: true,
+      voicedBy: 'aPRkEQ4aQqhcMenaioQhXYNL5Xei7HiY', recordedBy: 'WHwsJZpf4joElKVtsaAOEfTQ2zHHQFJD',
       isNew: true, dateAdded: 'November 30, 2026' },
     { id: 'get-out', name: 'Get Out!', category: 'tv-movies', tags: 'tuco breaking bad yell quote',
       src: 'sounds/tuco-get-out.mp3' },
