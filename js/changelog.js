@@ -10,8 +10,8 @@
   const CHANGELOG_VERSION = '1.2';
   const COOKIE = 'ssb_changelog_dismissed';
   const ONE_YEAR = 60 * 60 * 24 * 365;
-  // The 1.2 changelog no longer slides in on load (the Reaction Arena promotion has the
-  // spotlight); the pill still opens it. Bumping CHANGELOG_VERSION turns auto-open back on.
+  // The 1.2 changelog no longer slides in on load; the pill still opens it.
+  // Bumping CHANGELOG_VERSION turns auto-open back on.
   const QUIET_VERSIONS = ['1.2'];
 
   const dialog = document.getElementById('changelogDialog');

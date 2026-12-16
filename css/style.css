@@ -1753,13 +1753,6 @@ a.signin-button { display: inline-flex; align-items: center; text-decoration: no
   transition: transform .25s var(--ease), background .15s, border-color .15s;
 }
 .changelog-pill:hover { transform: translateY(-2px); background: rgba(171, 143, 255, .2); border-color: rgba(203, 181, 255, .45); }
-/* The promotion pill sits on its own line under the changelog pill. */
-.changelog-pill--promotion {
-  display: flex;
-  width: fit-content;
-  margin: 10px auto 0;
-  padding: 6px 14px;
-}
 .changelog-pill__badge {
   padding: 2px 8px;
   border-radius: 999px;
@@ -1842,16 +1835,6 @@ a.signin-button { display: inline-flex; align-items: center; text-decoration: no
 .changelog__body hr { margin: 28px 0 20px; border: 0; border-top: 1px solid var(--line); }
 .changelog__signoff { color: #cbb5ff; font-family: var(--display); font-size: 1.4rem; }
 .changelog__actions { display: flex; justify-content: center; margin-top: 24px; }
-/* A promotion reuses the changelog sheet, with a looping video and a "Visit" link under it. */
-.promotion__video { margin-bottom: 18px; background: var(--panel-deep); }
-.promotion__visit-row { display: flex; justify-content: center; margin-bottom: 22px; }
-.changelog__body .promotion__visit {
-  display: inline-flex;
-  align-items: center;
-  color: var(--ink);
-  text-decoration: none;
-}
-.promotion__visit:hover { background: #fff; }
 .sound-updates__body { padding: 20px 24px 24px; }
 .sound-updates__list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .sound-updates__card {
